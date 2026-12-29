@@ -1,0 +1,136 @@
+# Model inputs with provenance.
+# Every number the model uses lives here, next to where it came from.
+#
+# status values:
+#   assumption      - chosen by the author as a typical textbook-level value; no source checked yet
+#   secondary-check - the same values were found in several secondary sources; the primary
+#                     source still has to be opened and cited by the author
+#
+# `range` / `dist` are used ONLY by the sensitivity study. They are illustrative
+# ranges, not measured uncertainties. Replace them with ranges justified from
+# the literature before any of the sensitivity results are quoted in a paper.
+
+geometry:
+  R_f:
+    value: 4.1e-3
+    unit: m
+    description: UO2 pellet radius
+    source: "Typical 17x17 PWR fuel rod dimension, recalled by the author; not yet checked against a source."
+    status: assumption
+  gap:
+    value: 0.08e-3
+    unit: m
+    description: Radial helium gap thickness
+    source: "Typical as-fabricated PWR value, recalled; not yet checked. Real gaps close with burnup."
+    status: assumption
+    range: [0.04e-3, 0.12e-3]
+    dist: uniform
+  R_co:
+    value: 4.75e-3
+    unit: m
+    description: Cladding outer radius
+    source: "Typical 17x17 PWR fuel rod dimension, recalled; not yet checked."
+    status: assumption
+
+operating:
+  q_lin:
+    value: 18.0e3
+    unit: W/m
+    description: Base linear heat rate
+    source: "Order of the average PWR rod power; chosen as a round base case, not plant data."
+    status: assumption
+  T_cool:
+    value: 310.0
+    unit: degC
+    description: Bulk coolant temperature (held constant)
+    source: "Typical PWR hot-leg-to-cold-leg mean temperature; chosen, not plant data."
+    status: assumption
+  h:
+    value: 30000.0
+    unit: W/(m^2 K)
+    description: Coolant-side heat transfer coefficient
+    source: "Typical PWR order of magnitude; not computed from a correlation yet."
+    status: assumption
+    range: [20000.0, 40000.0]
+    dist: uniform
+
+materials:
+  k_f:
+    value: 3.0
+    unit: W/(m K)
+    description: UO2 thermal conductivity (constant)
+    source: "Representative constant; real UO2 conductivity depends on temperature and burnup."
+    status: assumption
+    range: [2.0, 4.0]
+    dist: uniform
+  k_g:
+    value: 0.3
+    unit: W/(m K)
+    description: Effective helium gap conductivity (constant)
+    source: "Representative effective value; real gap conductance depends on gap size, gas mixture and contact."
+    status: assumption
+    range: [0.15, 0.6]
+    dist: uniform
+  k_c:
+    value: 17.0
+    unit: W/(m K)
+    description: Zircaloy cladding conductivity (constant)
+    source: "Representative constant for Zircaloy near operating temperature."
+    status: assumption
+    range: [14.0, 20.0]
+    dist: uniform
+  T_melt:
+    value: 2840.0
+    unit: degC
+    description: UO2 melting temperature used as a reference line
+    source: "Commonly quoted value for unirradiated UO2 (Fink 2000 is the reference to check). Falls with burnup."
+    status: assumption
+  rho_f:
+    value: 10500.0
+    unit: kg/m^3
+    description: UO2 density used for heat capacity
+    source: "Representative sintered-pellet density."
+    status: assumption
+  cp_f:
+    value: 300.0
+    unit: J/(kg K)
+    description: UO2 specific heat (constant)
+    source: "Representative value near operating temperature."
+    status: assumption
+
+kinetics:
+  Lambda:
+    value: 2.0e-5
+    unit: s
+    description: Prompt neutron generation time
+    source: "Assumption. Published examples use anything from about 1e-5 to 1e-3 s."
+    status: assumption
+    range: [1.0e-5, 1.0e-3]
+    dist: loguniform
+  alpha_T:
+    value: -2.5e-5
+    unit: delta-rho/K
+    description: Doppler (fuel temperature) reactivity coefficient, constant
+    source: "Typical order of magnitude for a PWR (-2.5 pcm/K); no source checked yet."
+    status: assumption
+    range: [-4.0e-5, -1.5e-5]
+    dist: uniform
+  beta_scale:
+    value: 1.0
+    unit: dimensionless
+    description: Multiplier on all delayed neutron fractions
+    source: "1.0 reproduces the six-group U-235 thermal data. Real cores have a core-averaged effective beta that differs from the pure U-235 value."
+    status: assumption
+    range: [0.9, 1.1]
+    dist: uniform
+
+delayed_neutron_groups:
+  source: >-
+    Six-group U-235 thermal-fission data. Original group model: Keepin, Wimett and
+    Zeigler, Phys. Rev. 107, 1044 (1957); tabulated in Keepin, Physics of Nuclear
+    Kinetics (Addison-Wesley, 1965) and in Lamarsh, Introduction to Nuclear
+    Engineering. These exact values were found in several secondary sources. The
+    author still has to open the primary source and note edition and page.
+  status: secondary-check
+  beta_i: [0.000215, 0.001424, 0.001274, 0.002568, 0.000748, 0.000273]
+  lam_i: [0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01]   # 1/s

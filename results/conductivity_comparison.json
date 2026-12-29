@@ -1,0 +1,10 @@
+{
+  "constant_k": {
+    "T_centerline_C": 1013.643920163342,
+    "q_melt_kW_per_m": 64.720235185798
+  },
+  "fink_2000": {
+    "T_centerline_C": 951.6350140392105,
+    "q_melt_kW_per_m": 54.69583549895645
+  }
+}

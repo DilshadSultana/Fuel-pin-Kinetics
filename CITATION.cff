@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "fuelkin: fuel pin conduction, six-group point kinetics and Doppler feedback with input provenance"
+type: software
+authors:
+  - family-names: "Sultana"
+    given-names: "Dilshad"
+version: 0.1.0
+date-released: 2026-12-07
+license: MIT
+# After uploading to GitHub, add:  repository-code: "https://github.com/<you>/<repo>"
+# After creating the Zenodo release, add:  doi: "10.5281/zenodo.XXXXXXX"
